@@ -59,13 +59,15 @@ Scope → Reconnaissance → Mapping → Scanning → Manual verification → Re
 
 ![OWASP Juice Shop](screenshots/01_juice_shop_homepage.png)
 
-##
+###
 
 ### 1) Burp Suite
 
 ### Mapping OWASP Juice Shop With Burp Suite And Extracting HTTP History
 - Configure Firefox proxy to 127.0.0.1:8080 and scope strictly to `http://127.0.0.1:3000`.
 - On Burp Suite, turn intercept off under `Proxy > Intercept`, followed by adding OWASP Juice Shop to scope under `Target > Site map` and access `http://127.0.0.1:3000` via Firefox. The three examples below are journals for `/rest/products/search?q=`, `/rest/user/login` and `/rest/basket/{id}`
+
+###
 
 1. **Endpoint History Under /rest/products/search?q=**
 
@@ -132,6 +134,8 @@ Priority: u=0
 ```
 ![Endpoint History Under Basket](screenshots/04_burp_basket_endpoint_history.png)
 
+###
+
 ### Manual Testings Using Burp Suite
 
 1. **SQL Injection (login)**
@@ -191,6 +195,8 @@ Keep-Alive: timeout=5
 ```
 ![SQL Injection History](screenshots/06_burp_sql_injection_histroy.png)
 
+###
+
 2. **DOM XSS (search)**
 
 **Description:** The search bar takes the q query parameter from the URL fragment and bypasses Angular's built-in DOM sanitization, causing an alert box to appear in the browser.
@@ -239,6 +245,8 @@ Connection: keep-alive
 Keep-Alive: timeout=5
 ```
 ![DOM XSS Search History](screenshots/08_burp_dom_xss_histroy.png)
+
+###
 
 3. **Broken Access Control**
 
@@ -291,6 +299,8 @@ Keep-Alive: timeout=5
 {"status":"success","data":{"id":2,"coupon":null,"UserId":2,"createdAt":"2026-12-31T12:24:04.045Z","updatedAt":"2026-12-31T12:24:04.045Z","Products":[{"id":4,"name":"Raspberry Juice (1000ml)","description":"Made from blended Raspberry Pi, water and sugar.","price":4.99,"deluxePrice":4.99,"image":"raspberry_juice.jpg","alternateImages":[{"file":"raspberry_juice-1x.avif","format":"image/avif","density":"1x"},{"file":"raspberry_juice-2x.avif","format":"image/avif","density":"2x"},{"file":"raspberry_juice-3x.avif","format":"image/avif","density":"3x"}],"createdAt":"2026-12-31T12:24:01.331Z","updatedAt":"2026-12-31T12:24:01.331Z","deletedAt":null,"BasketItem":{"ProductId":4,"BasketId":2,"id":4,"quantity":2,"createdAt":"2026-12-31T12:24:04.736Z","updatedAt":"2026-12-31T12:24:04.736Z"}}]}}
 ```
 ![Broken Access Control History](screenshots/09_burp_broken_access_control_histroy.png)
+
+###
 
 4. **Exposed Files (/ftp)**
 
@@ -349,6 +359,8 @@ Content-Length: 11323
 ![Exposed Files](screenshots/10_burp_exposed_files.png)
 ![Exposed Files History](screenshots/11_burp_exposed_files_history.png)
 
+###
+
 5. **Weak Login Protection**
 
 **Description:** The authentication endpoint lacks rate limiting, account and lockout mechanisms, while allowing accounts to use weak, easily guessable passwords.
@@ -403,6 +415,8 @@ Keep-Alive: timeout=5
 Invalid email or password.
 ```
 ![Weak Login Protection History](screenshots/12_burp_weak_login_protection_history.png)
+
+###
 
 ### 2) ZAP
 
