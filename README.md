@@ -1,10 +1,7 @@
 # Web Application Penetration Testing Lab
 
 A hands-on security assessment of OWASP Juice Shop, an intentionally vulnerable web app, run in a local lab.
-
-## Disclaimer
-
-Authorized local lab testing only (`127.0.0.1:3000`). No other production or third-party targets were tested.
+**Disclaimer:** Authorized local lab testing only (`127.0.0.1:3000`). No other production or third-party targets were tested.
 
 ## Repository Structure
 
@@ -32,6 +29,7 @@ Kali Linux VM → Burp Suite / ZAP → Juice Shop (Docker, 127.0.0.1:3000)
 
 **Tools**
 | Tool | Version | Used for |
+|---|---|---|
 | Kali Linux | 2026.4 | Testing platform |
 | Burp Suite Community | v2026.11.2 | Proxy and manual testing |
 | ZAP | v2.17.1 | Crawling and scanning |
@@ -57,8 +55,11 @@ Scope → Reconnaissance → Mapping → Scanning → Manual verification → Re
 
 ## Walkthrough
 
-**OWASP Juice Shop**
+- **OWASP Juice Shop**
+
 ![OWASP Juice Shop](screenshots/01_juice_shop_homepage.png)
+
+##
 
 ### 1) Burp Suite
 
