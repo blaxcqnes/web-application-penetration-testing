@@ -16,6 +16,10 @@ web-application-penetration-testing/
 └── README.md
 ```
 
+## Methodology
+
+Scope > Reconnaissance > Mapping > Scanning > Manual verification > Reporting
+
 ## Scope
 
 - **Target:** OWASP Juice Shop (Docker, local loopback)
@@ -49,10 +53,6 @@ curl http://127.0.0.1:3000/robots.txt
 - Find and verify vulnerabilities with automated and manual testing
 - Report findings with severity and remediation
 
-## Methodology
-
-Scope → Reconnaissance → Mapping → Scanning → Manual verification → Reporting
-
 ## Walkthrough
 
 - **OWASP Juice Shop**
@@ -61,13 +61,9 @@ Scope → Reconnaissance → Mapping → Scanning → Manual verification → Re
 
 ##
 
-### 1) Burp Suite
-
 ### Mapping OWASP Juice Shop With Burp Suite And Extracting HTTP History
-- Configure Firefox proxy to 127.0.0.1:8080 and scope strictly to `http://127.0.0.1:3000`.
+- Configure Firefox proxy to `127.0.0.1:8080` and scope strictly to `http://127.0.0.1:3000`.
 - On Burp Suite, turn intercept off under `Proxy > Intercept`, followed by adding OWASP Juice Shop to scope under `Target > Site map` and access `http://127.0.0.1:3000` via Firefox. The three examples below are journals for `/rest/products/search?q=`, `/rest/user/login` and `/rest/basket/{id}`
-
-##
 
 1. **Endpoint History Under /rest/products/search?q=**
 
@@ -136,6 +132,18 @@ Priority: u=0
 
 ##
 
+### Scanning Using ZAP
+
+**One Page Scan Of OWASP Juice Shop Using Active Scan Using ZAP**
+![Manual Active Scan Using ZAP](screenshots/05_zap_manual_active_scan.png)
+
+**Whole Scan Of OWASP Juice Shop Using Spider, AJAX Spider and Active Scan Using ZAP**
+![Spider Scan Using ZAP](screenshots/06_zap_spider_scan.png)
+![AJAX Spider Scan Using ZAP](screenshots/07_zap_ajax_spider_scan.png)
+![Active Scan Using ZAP](screenshots/08_zap_active_scan.png)
+
+##
+
 ### Manual Testings Using Burp Suite
 
 1. **SQL Injection (login)**
@@ -146,7 +154,7 @@ Priority: u=0
 
 **Remediation:** Replace dynamic string chain with parameterized queries or safe ORM methods via Sequelize.
 
-![SQL Injection](screenshots/05_burp_sql_injection_login.png)
+![SQL Injection](screenshots/09_burp_sql_injection_login.png)
 
 **Request**
 
@@ -193,7 +201,7 @@ Keep-Alive: timeout=5
 
 {"authentication":{"token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJkYXRhIjp7ImlkIjoxLCJ1c2VybmFtZSI6IiIsImVtYWlsIjoiYWRtaW5AanVpY2Utc2gub3AiLCJwYXNzd29yZCI6IjAxOTIwMjNhN2JiZDczMjUwNTE2ZjA2OWRmMThiNTAwIiwicm9sZSI6ImFkbWluIiwiZGVsdXhlVG9rZW4iOiIiLCJsYXN0TG9naW5JcCI6IiIsInByb2ZpbGVJbWFnZSI6ImFzc2V0cy9wdWJsaWMvaW1hZ2VzL3VwbG9hZHMvZGVmYXVsdEFkbWluLnBuZyIsInRvdHBTZWNyZXQiOiIiLCJpc0FjdGl2ZSI6dHJ1ZSwiY3JlYXRlZEF0IjoiMjAyNi0xMi0zMSAxMjoyMzo1Ny4wMDIgKzAwOjAwIiwidXBkYXRlZEF0IjoiMjAyNi0xMi0zMSAxMjoyMzo1Ny4wMDIgKzAwOjAwIiwiZGVsZXRlZEF0IjpudWxsfSwiYmlkIjoxLCJpYXQiOjE3OTg3MzMxMjJ9.nZfCXbP_2-ZwrV3VPJDQR3hxXE00oKSA8g6fXhE_Jn8Zw5GiZyuJaSjLN06D_B3R7acpBOmK2GHp4gMJe2iKqsbPIiWEeSz9854mRA04HYnsWzNFujEOqgqu6SqzTg_w9RKrW5BPUARbivFijodwOQHpWGbCRO8MVZwVhOQnr-Y","bid":1,"umail":"admin@juice-sh.op"}}
 ```
-![SQL Injection History](screenshots/06_burp_sql_injection_histroy.png)
+![SQL Injection History](screenshots/10_burp_sql_injection_histroy.png)
 
 ##
 
@@ -205,7 +213,7 @@ Keep-Alive: timeout=5
 
 **Remediation:** Remove bypassSecurityTrustHtml() from the search component and rely on Angular's default contextual output encoding.
 
-![DOM XSS](screenshots/07_dom_xss.png)
+![DOM XSS](screenshots/11_dom_xss.png)
 
 **Request**
 
@@ -244,7 +252,7 @@ Date: Thu, 31 Dec 2026 16:05:22 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
 ```
-![DOM XSS Search History](screenshots/08_burp_dom_xss_histroy.png)
+![DOM XSS Search History](screenshots/12_burp_dom_xss_histroy.png)
 
 ##
 
@@ -298,7 +306,7 @@ Keep-Alive: timeout=5
 
 {"status":"success","data":{"id":2,"coupon":null,"UserId":2,"createdAt":"2026-12-31T12:24:04.045Z","updatedAt":"2026-12-31T12:24:04.045Z","Products":[{"id":4,"name":"Raspberry Juice (1000ml)","description":"Made from blended Raspberry Pi, water and sugar.","price":4.99,"deluxePrice":4.99,"image":"raspberry_juice.jpg","alternateImages":[{"file":"raspberry_juice-1x.avif","format":"image/avif","density":"1x"},{"file":"raspberry_juice-2x.avif","format":"image/avif","density":"2x"},{"file":"raspberry_juice-3x.avif","format":"image/avif","density":"3x"}],"createdAt":"2026-12-31T12:24:01.331Z","updatedAt":"2026-12-31T12:24:01.331Z","deletedAt":null,"BasketItem":{"ProductId":4,"BasketId":2,"id":4,"quantity":2,"createdAt":"2026-12-31T12:24:04.736Z","updatedAt":"2026-12-31T12:24:04.736Z"}}]}}
 ```
-![Broken Access Control History](screenshots/09_burp_broken_access_control_histroy.png)
+![Broken Access Control History](screenshots/13_burp_broken_access_control_histroy.png)
 
 ##
 
@@ -356,8 +364,8 @@ Content-Length: 11323
 .
 </html>
 ```
-![Exposed Files](screenshots/10_burp_exposed_files.png)
-![Exposed Files History](screenshots/11_burp_exposed_files_history.png)
+![Exposed Files](screenshots/14_burp_exposed_files.png)
+![Exposed Files History](screenshots/15_burp_exposed_files_history.png)
 
 ##
 
@@ -414,27 +422,14 @@ Keep-Alive: timeout=5
 
 Invalid email or password.
 ```
-![Weak Login Protection History](screenshots/12_burp_weak_login_protection_history.png)
+![Weak Login Protection History](screenshots/16_burp_weak_login_protection_history.png)
 
 ##
 
-### 2) ZAP
-
-**One Page Scan Of OWASP Juice Shop Using Active Scan Using ZAP**
-![Manual Active Scan Using ZAP](screenshots/13_zap_manual_active_scan.png)
-
-**Whole Scan Of OWASP Juice Shop Using Spider, AJAX Spider and Active Scan Using ZAP**
-![Spider Scan Using ZAP](screenshots/14_zap_spider_scan.png)
-![AJAX Spider Scan Using ZAP](screenshots/15_zap_ajax_spider_scan.png)
-![Active Scan Using ZAP](screenshots/16_zap_active_scan.png)
-
-- ZAP Report for the above Active, AJAX, Spider scans can be found under `reports > zap-report.html`
-
 ## Findings summary
 
-Keep only what you confirmed, and set severity from your own scoring.
-
 | ID | Finding | Severity | Status |
+|---|---|---|
 | F01 | SQL injection (login) | Critical | Open / Exploitable |
 | F02 | DOM-based XSS (search) | Medium to High | Open / Exploitable |
 | F03 | Broken Access Control | High | Open / Exploitable |
