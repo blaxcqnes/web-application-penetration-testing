@@ -43,7 +43,7 @@ web-application-penetration-testing/
 | Docker | v28.5.2+dfsg4 | Container |
 | OWASP Juice Shop | v20.5.0 | Target |
 
-## Methodology
+## Table Of Contents
 
 Scope > Reconnaissance > Mapping > Scanning > Manual Verification > Reports > Findings Summary > Conclusion
 
