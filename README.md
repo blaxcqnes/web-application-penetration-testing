@@ -37,7 +37,7 @@ web-application-penetration-testing/
 
 | Tool | Version | Used for |
 |---|---|---|
-| Kali Linux | 2026.4 | Testing platform |
+| Kali Linux | v2026.4 | Testing platform |
 | Burp Suite Community | v2026.11.2 | Proxy and manual testing |
 | ZAP | v2.17.1 | Crawling and scanning |
 | Docker | v28.5.2+dfsg4 | Container |
