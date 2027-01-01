@@ -12,6 +12,13 @@ A hands-on security assessment of OWASP Juice Shop, an intentionally vulnerable 
 ```tree
 web-application-penetration-testing/
 │
+├── findings/
+│   ├── F01-sql-injection-login.md
+│   ├── F02-dom-xss-search.md
+│   ├── F03-broken-access-control.md
+│   ├── F04-exposed-files.md
+│   └── F05-weak-login-protection.md
+│
 ├── reports/
 │   └── zap-report.html
 │
@@ -38,7 +45,7 @@ web-application-penetration-testing/
 
 ## Methodology
 
-Scope > Reconnaissance > Mapping > Scanning > Manual Verification > Reporting
+Scope > Reconnaissance > Mapping > Scanning > Manual Verification > Reports > Findings Summary > Conclusion
 
 ## Scope
 
@@ -421,7 +428,12 @@ Invalid email or password.
 
 ##
 
-## Findings summary
+## Reports
+
+- [ZAP Scan Report](reports/zap-report.html): Assessment results and raw scan output.
+- [Detailed Findings](findings/): Steps to reproduce, impact and fix for each issue.
+
+## Findings Summary
 
 | ID | Finding | Severity | Status |
 |---|---|---|---|
@@ -431,7 +443,7 @@ Invalid email or password.
 | F04 | Exposed files (/ftp) | Medium to High | Open / Exploitable |
 | F05 | Weak Login Protection | Medium | Open / Exploitable |
 
-## Key Takeaways
+## Conclusion
 
 - JavaScript-heavy apps need browser-based crawling, such as ZAP's AJAX Spider, to map them properly.
 - Access control has to be enforced on the server, because anyone can change a request in Burp Repeater.
