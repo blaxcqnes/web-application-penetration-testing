@@ -136,10 +136,10 @@ Priority: u=0
 
 ### Scanning OWASP Juice Shop Using ZAP
 
-**One Page Scan Of OWASP Juice Shop Using Active Scan Using ZAP**
+1. **One Page Scan Of OWASP Juice Shop Using Active Scan Using ZAP**
 ![Manual Active Scan Using ZAP](screenshots/05_zap_manual_active_scan.png)
 
-**Whole Scan Of OWASP Juice Shop Using Spider, AJAX Spider and Active Scan Using ZAP**
+2. **Whole Scan Of OWASP Juice Shop Using Spider, AJAX Spider and Active Scan Using ZAP**
 ![Spider Scan Using ZAP](screenshots/06_zap_spider_scan.png)
 ![AJAX Spider Scan Using ZAP](screenshots/07_zap_ajax_spider_scan.png)
 ![Active Scan Using ZAP](screenshots/08_zap_active_scan.png)
