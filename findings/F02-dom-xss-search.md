@@ -30,4 +30,5 @@ Remove bypassSecurityTrustHtml() from the search component and rely on Angular's
 ## References
 
 [OWASP DOM Based XSS](https://owasp.org/www-community/attacks/DOM_Based_XSS)
+|
 [CWE-79](https://cwe.mitre.org/data/definitions/79.html)

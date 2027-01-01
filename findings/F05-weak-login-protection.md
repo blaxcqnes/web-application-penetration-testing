@@ -30,4 +30,5 @@ Implement rate limiting (e.g., express-rate-limit), progressive delays or tempor
 ## References
 
 [OWASP Authentication Failures](https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/)
+|
 [CWE-307](https://cwe.mitre.org/data/definitions/307.html)

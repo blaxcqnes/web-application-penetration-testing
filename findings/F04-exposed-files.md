@@ -29,4 +29,5 @@ Remove sensitive and backup files from public web directories, disable directory
 ## References
 
 [OWASP Security Misconfiguration](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
+|
 [CWE-538](https://cwe.mitre.org/data/definitions/538.html)

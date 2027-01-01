@@ -30,4 +30,5 @@ Enforce strict role-based access control middleware on all administrative endpoi
 ## References
 
 [OWASP Broken Access Control](https://owasp.org/Top10/A01_2021-Broken_Access_Control/)
+|
 [CWE-639](https://cwe.mitre.org/data/definitions/639.html)
