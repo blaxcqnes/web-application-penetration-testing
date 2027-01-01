@@ -3,6 +3,12 @@
 A hands-on security assessment of OWASP Juice Shop, an intentionally vulnerable web app, run in a local lab.
 **Disclaimer:** Authorized local lab testing only (`127.0.0.1:3000`). No other production or third-party targets were tested.
 
+### OWASP Juice Shop Homepage
+
+![OWASP Juice Shop](screenshots/01_juice_shop_homepage.png)
+
+##
+
 ## Repository Structure
 
 ```tree
@@ -16,9 +22,25 @@ web-application-penetration-testing/
 └── README.md
 ```
 
+## Objectives
+
+- Map a web application's attack surface
+- Find and verify vulnerabilities with automated and manual testing
+- Report findings with severity and remediation
+
+## Lab Architecture
+
+| Tool | Version | Used for |
+|---|---|---|
+| Kali Linux | 2026.4 | Testing platform |
+| Burp Suite Community | v2026.11.2 | Proxy and manual testing |
+| ZAP | v2.17.1 | Crawling and scanning |
+| Docker | v28.5.2+dfsg4 | Container |
+| OWASP Juice Shop | v20.5.0 | Target |
+
 ## Methodology
 
-Scope > Reconnaissance > Mapping > Scanning > Manual verification > Reporting
+Scope > Reconnaissance > Mapping > Scanning > Manual Verification > Reporting
 
 ## Scope
 
@@ -26,18 +48,6 @@ Scope > Reconnaissance > Mapping > Scanning > Manual verification > Reporting
 - **Attack Box:** Kali Linux
 - **Tools:** OWASP ZAP (automated discovery/reporting), Burp Suite (manual verification)
 - **Out of Scope:** External networks, host OS outside container
-
-## Lab Architecture
-
-Kali Linux VM → Burp Suite / ZAP → Juice Shop (Docker, 127.0.0.1:3000)
-
-**Tools**
-| Tool | Version | Used for |
-|---|---|---|
-| Kali Linux | 2026.4 | Testing platform |
-| Burp Suite Community | v2026.11.2 | Proxy and manual testing |
-| ZAP | v2.17.1 | Crawling and scanning |
-| OWASP Juice Shop | v20.5.0 | Target |
 
 ## Reconnaissance
 
@@ -47,21 +57,8 @@ curl -I http://127.0.0.1:3000
 curl http://127.0.0.1:3000/robots.txt
 ```
 
-## Objectives
+### Mapping OWASP Juice Shop Using Burp Suite
 
-- Map a web application's attack surface
-- Find and verify vulnerabilities with automated and manual testing
-- Report findings with severity and remediation
-
-## Walkthrough
-
-- **OWASP Juice Shop**
-
-![OWASP Juice Shop](screenshots/01_juice_shop_homepage.png)
-
-##
-
-### Mapping OWASP Juice Shop With Burp Suite And Extracting HTTP History
 - Configure Firefox proxy to `127.0.0.1:8080` and scope strictly to `http://127.0.0.1:3000`.
 - On Burp Suite, turn intercept off under `Proxy > Intercept`, followed by adding OWASP Juice Shop to scope under `Target > Site map` and access `http://127.0.0.1:3000` via Firefox. The three examples below are journals for `/rest/products/search?q=`, `/rest/user/login` and `/rest/basket/{id}`
 
@@ -132,7 +129,7 @@ Priority: u=0
 
 ##
 
-### Scanning Using ZAP
+### Scanning OWASP Juice Shop Using ZAP
 
 **One Page Scan Of OWASP Juice Shop Using Active Scan Using ZAP**
 ![Manual Active Scan Using ZAP](screenshots/05_zap_manual_active_scan.png)
@@ -144,7 +141,7 @@ Priority: u=0
 
 ##
 
-### Manual Testings Using Burp Suite
+### Manual Verification For OWASP Juice Shop Using Burp Suite
 
 1. **SQL Injection (login)**
 
@@ -429,7 +426,7 @@ Invalid email or password.
 ## Findings summary
 
 | ID | Finding | Severity | Status |
-|---|---|---|
+|---|---|---|---|
 | F01 | SQL injection (login) | Critical | Open / Exploitable |
 | F02 | DOM-based XSS (search) | Medium to High | Open / Exploitable |
 | F03 | Broken Access Control | High | Open / Exploitable |
