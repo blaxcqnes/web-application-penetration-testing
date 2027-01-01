@@ -30,4 +30,5 @@ Replace dynamic string chain with parameterized queries or safe ORM methods via 
 ## References
 
 [OWASP SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection)
+|
 [CWE-89](https://cwe.mitre.org/data/definitions/89.html)
