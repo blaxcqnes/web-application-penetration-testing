@@ -60,7 +60,7 @@ curl http://127.0.0.1:3000/robots.txt
 - Configure Firefox proxy to `127.0.0.1:8080` and scope strictly to `http://127.0.0.1:3000`.
 - On Burp Suite, turn intercept off under `Proxy > Intercept`, followed by adding OWASP Juice Shop to scope under `Target > Site map` and access `http://127.0.0.1:3000` via Firefox. The three examples below are journals for `/rest/products/search?q=`, `/rest/user/login` and `/rest/basket/{id}`
 
-1) **Endpoint History Under /rest/products/search?q=**
+1. **Endpoint History Under /rest/products/search?q=**
 
 ```tree
 GET /rest/products/search?q= HTTP/1.1
